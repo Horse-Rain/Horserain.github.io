@@ -365,6 +365,137 @@ main::-webkit-scrollbar-thumb{background:var(--border-light);border-radius:4px}
 .page-container.active {
     display: block;
 }
+
+/* ========== 踏勘调研表样式 ========== */
+.sv-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.sv-section-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid rgba(0,99,178,.15);
+}
+.sv-en {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-left: 6px;
+}
+.sv-field {
+  margin-bottom: 16px;
+}
+.sv-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+.sv-req {
+  color: #ef476f;
+  font-weight: 700;
+}
+.sv-input {
+  width: 100%;
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 14px;
+  color: var(--text-primary);
+  transition: border-color .2s, box-shadow .2s;
+  outline: none;
+  box-sizing: border-box;
+}
+.sv-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0,99,178,.1);
+}
+.sv-input-sm { max-width: 340px; }
+.sv-textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+.sv-row {
+  display: flex;
+  gap: 12px;
+}
+.sv-check-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.sv-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-deep);
+  transition: all .15s;
+}
+.sv-check:hover {
+  border-color: var(--border-light);
+}
+.sv-check input:checked + * ,
+.sv-check:has(input:checked) {
+  color: var(--accent);
+}
+.sv-check:has(input:checked) {
+  border-color: rgba(0,180,216,.4);
+  background: rgba(0,180,216,.08);
+}
+.sv-scenario-list {
+  flex-direction: column;
+}
+.sv-scenario-list .sv-check {
+  width: 100%;
+}
+.sv-attach-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sv-attach-grid .sv-check {
+  width: 100%;
+}
+.sv-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+.sv-notice {
+  background: rgba(252,163,17,.08);
+  border: 1px solid rgba(252,163,17,.3);
+  border-left: 4px solid #fca311;
+  border-radius: 10px;
+  padding: 16px 20px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+@media (max-width: 768px) {
+  .sv-row { flex-direction: column; gap: 0; }
+  .sv-input-sm { max-width: 100%; }
+  .sv-section { padding: 16px; }
+  .sv-check-group { gap: 6px; }
+  .sv-check { font-size: 12px; padding: 5px 10px; }
+}
+
 /* ========== 移动端头部适配 ========== */
 @media (max-width: 768px) {
     header {
@@ -538,6 +669,8 @@ main::-webkit-scrollbar-thumb{background:var(--border-light);border-radius:4px}
     }
 
 }
+
+
 </style>
 </head>
 <body>
@@ -551,6 +684,7 @@ main::-webkit-scrollbar-thumb{background:var(--border-light);border-radius:4px}
   <div class="header-nav" style="display: flex; gap: 10px; margin-left: auto; margin-right: 20px;">
     <button class="nav-btn active" onclick="switchPage('selector')">🔍 产品选型</button>
     <button class="nav-btn" onclick="switchPage('designer')">💡 系统设计</button>
+    <button class="nav-btn" onclick="switchPage('survey')">📋 踏勘调研</button>
   </div>
   <div class="header-actions">
     <span class="badge-count" id="totalBadge">0 产品</span>
@@ -806,6 +940,207 @@ main::-webkit-scrollbar-thumb{background:var(--border-light);border-radius:4px}
           <button class="secondary-btn" style="width:100%; margin-top:10px;" onclick="resetDesigner()">🔄 重置配置</button>
         </div>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 踏勘调研页面 ========== -->
+<div id="surveyPage" class="page-container">
+  <div class="survey-container" style="max-width:900px;margin:0 auto;padding:30px 16px;">
+    <div style="text-align:center;margin-bottom:36px;">
+      <div style="font-family:'Rajdhani',sans-serif;font-size:28px;font-weight:700;color:var(--accent);">工商业分布式能源系统初步勘察及方案需求调研表</div>
+      <div style="color:var(--text-muted);font-size:14px;margin-top:6px;">C&amp;I Distributed Energy System Preliminary Survey &amp; Solution Requirements</div>
+      <div style="color:var(--text-muted);font-size:12px;margin-top:10px;">标有 <span style="color:#ef476f;font-weight:700;">★</span> 的为必填项 &nbsp;|&nbsp; Items marked ★ are mandatory</div>
+    </div>
+
+    <!-- 一、项目基础信息 -->
+    <div class="sv-section">
+      <div class="sv-section-title">一、项目基础信息 <span class="sv-en">Basic Project Information</span></div>
+      <div class="sv-field">
+        <label class="sv-label">1.1 项目/公司名称 <span class="sv-en">Project/Company Name</span> <span class="sv-req">★</span></label>
+        <input type="text" class="sv-input" id="sv_projName" placeholder="Project / Company Name">
+      </div>
+      <div class="sv-field">
+        <label class="sv-label">1.2 详细地址 <span class="sv-en">Detailed Address</span> <span class="sv-req">★</span></label>
+        <input type="text" class="sv-input" id="sv_address" placeholder="Detailed Address">
+      </div>
+      <div class="sv-row">
+        <div class="sv-field" style="flex:1">
+          <label class="sv-label">1.3 经度 <span class="sv-en">Longitude</span> <span class="sv-req">★</span></label>
+          <input type="text" class="sv-input" id="sv_lng" placeholder="e.g. 114.05">
+        </div>
+        <div class="sv-field" style="flex:1">
+          <label class="sv-label">纬度 <span class="sv-en">Latitude</span> <span class="sv-req">★</span></label>
+          <input type="text" class="sv-input" id="sv_lat" placeholder="e.g. 22.54">
+        </div>
+      </div>
+      <div class="sv-field">
+        <label class="sv-label">1.4 建筑/土地产权 <span class="sv-en">Property Ownership</span></label>
+        <div class="sv-check-group">
+          <label class="sv-check"><input type="radio" name="sv_ownership" value="自有 Owned"> 自有 Owned</label>
+          <label class="sv-check"><input type="radio" name="sv_ownership" value="租赁 Leased"> 租赁 Leased</label>
+        </div>
+        <input type="text" class="sv-input sv-input-sm" id="sv_leaseYears" placeholder="租赁年限 Lease years (if leased)">
+      </div>
+    </div>
+
+    <!-- 二、现场空间与布局 -->
+    <div class="sv-section">
+      <div class="sv-section-title">二、现场空间与布局 <span class="sv-en">Site Layout &amp; Physical Environment</span></div>
+      <div class="sv-field">
+        <label class="sv-label">2.1 安装区域 <span class="sv-en">Installation Area</span> <span class="sv-req">★</span></label>
+        <div class="sv-check-group">
+          <label class="sv-check"><input type="checkbox" name="sv_area" value="彩钢瓦 Metal Roof"> 彩钢瓦 Metal Roof</label>
+          <label class="sv-check"><input type="checkbox" name="sv_area" value="混凝土平顶 Concrete Flat"> 混凝土平顶 Concrete Flat</label>
+          <label class="sv-check"><input type="checkbox" name="sv_area" value="地面 Ground"> 地面 Ground</label>
+        </div>
+        <input type="text" class="sv-input sv-input-sm" id="sv_areaOther" placeholder="其他 Other (please specify)">
+      </div>
+      <div class="sv-field">
+        <label class="sv-label">2.2 屋顶倾角 <span class="sv-en">Roof Tilt Angle (pitched roof only)</span></label>
+        <input type="text" class="sv-input sv-input-sm" id="sv_roofTilt" placeholder="°">
+      </div>
+      <div class="sv-row">
+        <div class="sv-field" style="flex:1">
+          <label class="sv-label">2.3 建筑高度 <span class="sv-en">Building Height</span></label>
+          <input type="text" class="sv-input" id="sv_buildingH" placeholder="m">
+        </div>
+        <div class="sv-field" style="flex:1">
+          <label class="sv-label">女儿墙高度 <span class="sv-en">Parapet Height</span></label>
+          <input type="text" class="sv-input" id="sv_parapetH" placeholder="m">
+        </div>
+      </div>
+      <div class="sv-field">
+        <label class="sv-label">2.4 周边环境 <span class="sv-en">Environmental Factors</span></label>
+        <div class="sv-check-group">
+          <label class="sv-check"><input type="checkbox" name="sv_env" value="正常 Normal"> 正常 Normal</label>
+          <label class="sv-check"><input type="checkbox" name="sv_env" value="重粉尘 Heavy Dust"> 重粉尘 Heavy Dust</label>
+          <label class="sv-check"><input type="checkbox" name="sv_env" value="盐雾/腐蚀 Salt mist/Corrosive"> 盐雾/腐蚀 Salt mist/Corrosive</label>
+        </div>
+      </div>
+      <div class="sv-field">
+        <label class="sv-label">2.5 卫星布局图说明 <span class="sv-en">Satellite Map Notes</span> <span class="sv-req">★</span></label>
+        <textarea class="sv-input sv-textarea" id="sv_satNotes" placeholder="请描述安装边界、配电房位置等 Describe site boundary, switch room location, etc."></textarea>
+      </div>
+    </div>
+
+    <!-- 三、电力系统与用电数据 -->
+    <div class="sv-section">
+      <div class="sv-section-title">三、电力系统与用电数据 <span class="sv-en">Electrical &amp; Consumption Profile</span></div>
+      <div class="sv-row">
+        <div class="sv-field" style="flex:1">
+          <label class="sv-label">3.1 月均耗电量 <span class="sv-en">Monthly Avg</span> <span class="sv-req">★</span></label>
+          <input type="text" class="sv-input" id="sv_monthKwh" placeholder="kWh">
+        </div>
+        <div class="sv-field" style="flex:1">
+          <label class="sv-label">年总耗电量 <span class="sv-en">Annual Total</span> <span class="sv-req">★</span></label>
+          <input type="text" class="sv-input" id="sv_annualKwh" placeholder="kWh">
+        </div>
+      </div>
+      <div class="sv-field">
+        <label class="sv-label">3.2 峰值需求功率 (15-min Max Demand) <span class="sv-req">★</span></label>
+        <input type="text" class="sv-input sv-input-sm" id="sv_maxDemand" placeholder="kW">
+      </div>
+      <div class="sv-field">
+        <label class="sv-label">3.3 变压器参数 <span class="sv-en">Transformer</span> <span class="sv-req">★</span></label>
+        <div class="sv-row">
+          <input type="text" class="sv-input" id="sv_t1kva" placeholder="T1: ___ kVA" style="flex:1">
+          <input type="text" class="sv-input" id="sv_t1ratio" placeholder="变比 Ratio: ___kV/0.4kV" style="flex:1">
+        </div>
+        <div class="sv-row" style="margin-top:8px">
+          <input type="text" class="sv-input" id="sv_t2kva" placeholder="T2: ___ kVA (如有)" style="flex:1">
+          <input type="text" class="sv-input" id="sv_t2ratio" placeholder="变比 Ratio: ___kV/0.4kV" style="flex:1">
+        </div>
+        <div class="sv-hint">低压接入严禁超过变压器容量80% &nbsp;|&nbsp; AC connection ≤ 80% of Rating</div>
+      </div>
+      <div class="sv-row">
+        <div class="sv-field" style="flex:1">
+          <label class="sv-label">3.4 总开关额定电流 <span class="sv-en">Main Breaker</span> <span class="sv-req">★</span></label>
+          <input type="text" class="sv-input" id="sv_mainBreaker" placeholder="A">
+        </div>
+        <div class="sv-field" style="flex:1">
+          <label class="sv-label">预留开关额定电流 <span class="sv-en">Reserved Breaker</span></label>
+          <input type="text" class="sv-input" id="sv_reservedBreaker" placeholder="A">
+        </div>
+      </div>
+      <div class="sv-field">
+        <label class="sv-label">3.5 柴发协同 <span class="sv-en">Generator</span></label>
+        <div class="sv-check-group">
+          <label class="sv-check"><input type="radio" name="sv_dg" value="有柴发 Have DG"> 现场有柴发并拟接入 Have DG to integrate</label>
+          <label class="sv-check"><input type="radio" name="sv_dg" value="无柴发 No DG"> 无柴发接入需求 No DG integration</label>
+        </div>
+        <input type="text" class="sv-input sv-input-sm" id="sv_dgPower" placeholder="柴发功率 DG Rating (kW), 如有">
+      </div>
+    </div>
+
+    <!-- 四、场景选择与商业目标 -->
+    <div class="sv-section">
+      <div class="sv-section-title">四、场景选择与商业目标 <span class="sv-en">System Scenarios &amp; Goals</span></div>
+      <div class="sv-field">
+        <label class="sv-label">4.1 电网馈电政策 <span class="sv-en">Grid Export Policy</span></label>
+        <div class="sv-check-group">
+          <label class="sv-check"><input type="radio" name="sv_export" value="允许余电上网 Export Allowed"> 允许余电上网 Export Allowed</label>
+          <label class="sv-check"><input type="radio" name="sv_export" value="禁止馈网/零并网 Zero-Export"> 禁止馈网/零并网 Zero-Export Only</label>
+        </div>
+      </div>
+      <div class="sv-field">
+        <label class="sv-label">4.2 系统方案场景 <span class="sv-en">System Type (Single Choice)</span></label>
+        <div class="sv-check-group sv-scenario-list">
+          <label class="sv-check"><input type="radio" name="sv_scenario" value="A-纯并网 Grid-tied PV Only"> <strong>场景A</strong> 纯并网 Grid-tied PV Only — 无备电需求</label>
+          <label class="sv-check"><input type="radio" name="sv_scenario" value="B-削峰填谷 ESS Peak-shaving"> <strong>场景B</strong> 仅并网削峰填谷 ESS Peak-shaving — 仅电价套利</label>
+          <label class="sv-check"><input type="radio" name="sv_scenario" value="C-特定负载备电 Partial Backup"> <strong>场景C</strong> 特定负载备电 Partial Backup — 仅核心负载</label>
+          <label class="sv-check"><input type="radio" name="sv_scenario" value="D-全厂备电 Full Backup"> <strong>场景D</strong> 全厂/全屋备电 Full Facility Backup — 停电自动切换离网</label>
+          <label class="sv-check"><input type="radio" name="sv_scenario" value="E-纯离网 Pure Off-Grid"> <strong>场景E</strong> 纯离网独立系统 Pure Off-Grid — 完全无市电接入</label>
+        </div>
+        <input type="text" class="sv-input sv-input-sm" id="sv_backupLoads" placeholder="场景C请填写：核心负载名称及功率 Critical load name & kW (Scenario C only)">
+      </div>
+    </div>
+
+    <!-- 五、核心附件清单 -->
+    <div class="sv-section">
+      <div class="sv-section-title">五、核心附件及CAD图纸清单 <span class="sv-en">Essential Attachments &amp; CAD Files</span></div>
+      <div class="sv-attach-grid">
+        <label class="sv-check"><input type="checkbox" name="sv_attach" value="12个月电费详单 12-Month Bills ★"> <span class="sv-req">★</span> 12个月完整电费详单 12-Month Electricity Bills</label>
+        <label class="sv-check"><input type="checkbox" name="sv_attach" value="负荷曲线 Load Curves ★"> <span class="sv-req">★</span> 典型负荷曲线图 Typical Load Curves</label>
+        <label class="sv-check"><input type="checkbox" name="sv_attach" value="铭牌照片 Nameplate Photos ★"> <span class="sv-req">★</span> 变压器/配电柜/开关铭牌照片 Nameplate Photos</label>
+        <label class="sv-check"><input type="checkbox" name="sv_attach" value="现场照片 Site Photos ★"> <span class="sv-req">★</span> 现场及房顶照片/视频 Site &amp; Roof Photos/Videos</label>
+        <label class="sv-check"><input type="checkbox" name="sv_attach" value="总平图 Site Plan"> 总平图 Site Plan</label>
+        <label class="sv-check"><input type="checkbox" name="sv_attach" value="建筑结构图 Structural Drawings"> 建筑/结构图 Architectural &amp; Structural Drawings</label>
+        <label class="sv-check"><input type="checkbox" name="sv_attach" value="电气一次图 SLD"> 电气一次图 Primary Electrical SLD</label>
+        <label class="sv-check"><input type="checkbox" name="sv_attach" value="载荷检测报告 Load Inspection Report"> 近3年建筑载荷检测报告 Building Load Inspection Reports</label>
+      </div>
+    </div>
+
+    <!-- 六、备注及签署 -->
+    <div class="sv-section">
+      <div class="sv-section-title">六、备注 &amp; 签署 <span class="sv-en">Remarks &amp; Signature</span></div>
+      <div class="sv-field">
+        <label class="sv-label">补充说明 <span class="sv-en">Additional Notes</span></label>
+        <textarea class="sv-input sv-textarea" id="sv_notes" placeholder="Any additional information..."></textarea>
+      </div>
+      <div class="sv-row">
+        <div class="sv-field" style="flex:1">
+          <label class="sv-label">填写人 <span class="sv-en">Completed By</span></label>
+          <input type="text" class="sv-input" id="sv_person" placeholder="Name">
+        </div>
+        <div class="sv-field" style="flex:1">
+          <label class="sv-label">日期 <span class="sv-en">Date</span></label>
+          <input type="date" class="sv-input" id="sv_date">
+        </div>
+      </div>
+    </div>
+
+    <!-- 重要提示 -->
+    <div class="sv-notice">
+      <div style="font-weight:600;margin-bottom:6px;">⚠️ 重要实施提示 Important Notice</div>
+      <div>1. 若无法提供CAD图纸，初步设计方案将无法准确估算电缆用量及结构加固成本。Without CAD drawings, cable quantities and structural reinforcement costs cannot be accurately estimated.</div>
+      <div style="margin-top:4px;">2. 本调研结果仅用于初步设计及概算参考。正式施工前必须由当地安装商进行详细现场踏勘。This survey is for preliminary design only. A detailed site visit by a local EPC is mandatory before execution.</div>
+    </div>
+
+    <!-- 操作按钮 -->
+    <div style="display:flex;gap:12px;margin-top:24px;">
+      <button class="action-btn" style="flex:1" onclick="exportSurveyTxt()">📄 导出调研表 (TXT)</button>
+      <button class="secondary-btn" style="flex:1" onclick="resetSurvey()">🔄 重置表单</button>
     </div>
   </div>
 </div>
@@ -2625,18 +2960,19 @@ function resetDesigner() {
 
 // 页面切换函数
 function switchPage(page) {
-  document.querySelectorAll('.page-container').forEach(container => container.classList.remove('active'));
+  document.querySelectorAll('.page-container').forEach(c => c.classList.remove('active'));
   document.getElementById(`${page}Page`).classList.add('active');
   document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
-  if (page === 'selector') {
-    document.querySelector('.nav-btn:first-child').classList.add('active');
-  } else {
-    document.querySelector('.nav-btn:last-child').classList.add('active');
-    // 如果设计器未初始化，则初始化
+  const navBtns = document.querySelectorAll('.nav-btn');
+  if (page === 'selector') navBtns[0].classList.add('active');
+  else if (page === 'designer') {
+    navBtns[1].classList.add('active');
     if (typeof DesignerApp !== 'undefined' && DesignerApp.init && !DesignerApp._initialized) {
       DesignerApp.init();
       DesignerApp._initialized = true;
     }
+  } else if (page === 'survey') {
+    navBtns[2].classList.add('active');
   }
 }
 
@@ -2668,6 +3004,117 @@ function init() {
 
 init();
 
+// ========== 踏勘调研表导出与重置 ==========
+
+function getRadioVal(name) {
+  const el = document.querySelector(`input[name="${name}"]:checked`);
+  return el ? el.value : '未选择';
+}
+function getCheckboxVals(name) {
+  return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(e => e.value);
+}
+function v(id) { return (document.getElementById(id)?.value || '').trim(); }
+
+function exportSurveyTxt() {
+  // 必填校验
+  const required = [
+    ['sv_projName','项目名称 Project Name'],
+    ['sv_address','详细地址 Address'],
+    ['sv_lng','经度 Longitude'],
+    ['sv_lat','纬度 Latitude'],
+    ['sv_monthKwh','月均耗电量 Monthly kWh'],
+    ['sv_annualKwh','年总耗电量 Annual kWh'],
+    ['sv_maxDemand','峰值需求功率 Max Demand'],
+    ['sv_t1kva','变压器T1容量'],
+    ['sv_mainBreaker','总开关额定电流 Main Breaker']
+  ];
+  const missing = required.filter(([id]) => !v(id));
+  // 安装区域必填
+  if (getCheckboxVals('sv_area').length === 0 && !v('sv_areaOther')) missing.push(['','安装区域 Installation Area']);
+  if (missing.length) {
+    alert('以下必填项未填写 / Missing required fields:\n\n' + missing.map(m => '• ' + m[1]).join('\n'));
+    return;
+  }
+
+  const areaList = getCheckboxVals('sv_area');
+  if (v('sv_areaOther')) areaList.push(v('sv_areaOther'));
+  const envList = getCheckboxVals('sv_env');
+  const attachList = getCheckboxVals('sv_attach');
+
+  const txt = `=====================================================
+  SKYWORTH C&I 分布式能源系统初步勘察及方案需求调研表
+  Preliminary Survey & Solution Requirements
+  导出时间 Export Time: ${new Date().toLocaleString()}
+=====================================================
+
+一、项目基础信息 Basic Project Information
+─────────────────────────────────────
+  项目/公司名称 Project Name : ${v('sv_projName')}
+  详细地址 Address         : ${v('sv_address')}
+  GPS坐标 Coordinates      : Long ${v('sv_lng')}, Lat ${v('sv_lat')}
+  产权 Ownership           : ${getRadioVal('sv_ownership')}${v('sv_leaseYears') ? ' (' + v('sv_leaseYears') + ' 年/years)' : ''}
+
+二、现场空间与布局 Site Layout & Environment
+─────────────────────────────────────
+  安装区域 Installation Area : ${areaList.join('; ') || '未填写'}
+  屋顶倾角 Roof Tilt        : ${v('sv_roofTilt') ? v('sv_roofTilt') + '°' : '未填写 N/A'}
+  建筑高度 Building Height   : ${v('sv_buildingH') ? v('sv_buildingH') + ' m' : '未填写'}
+  女儿墙高度 Parapet Height  : ${v('sv_parapetH') ? v('sv_parapetH') + ' m' : '未填写'}
+  周边环境 Environment       : ${envList.join('; ') || '未选择'}
+  卫星图说明 Satellite Notes : ${v('sv_satNotes') || '未填写'}
+
+三、电力系统与用电数据 Electrical & Consumption
+─────────────────────────────────────
+  月均耗电量 Monthly Avg  : ${v('sv_monthKwh')} kWh
+  年总耗电量 Annual Total : ${v('sv_annualKwh')} kWh
+  峰值需求 Max Demand     : ${v('sv_maxDemand')} kW
+  变压器 T1               : ${v('sv_t1kva')} kVA, 变比 ${v('sv_t1ratio') || 'N/A'}
+  变压器 T2               : ${v('sv_t2kva') || 'N/A'} kVA, 变比 ${v('sv_t2ratio') || 'N/A'}
+  总开关 Main Breaker     : ${v('sv_mainBreaker')} A
+  预留开关 Reserved Breaker: ${v('sv_reservedBreaker') || 'N/A'} A
+  柴发 Generator          : ${getRadioVal('sv_dg')}${v('sv_dgPower') ? ' (' + v('sv_dgPower') + ' kW)' : ''}
+
+四、场景选择与商业目标 Scenarios & Goals
+─────────────────────────────────────
+  馈电政策 Export Policy   : ${getRadioVal('sv_export')}
+  系统方案 System Scenario : ${getRadioVal('sv_scenario')}
+  核心负载 Critical Loads  : ${v('sv_backupLoads') || 'N/A'}
+
+五、附件清单 Attachments Checklist
+─────────────────────────────────────
+${attachList.length ? attachList.map(a => '  [✓] ' + a).join('\n') : '  (无已勾选附件 No attachments checked)'}
+
+六、备注 Remarks
+─────────────────────────────────────
+  ${v('sv_notes') || '无'}
+
+  填写人 Completed By : ${v('sv_person') || '未填写'}
+  日期 Date           : ${v('sv_date') || '未填写'}
+
+⚠️ 免责声明 Disclaimer:
+本调研结果仅用于初步设计及概算参考。正式施工前必须由当地安装商进行详细现场踏勘。
+This survey is for preliminary design only. A detailed site visit by a local EPC is mandatory before execution.
+
+© Shenzhen Skyworth Photovoltaic Technology Co.,Ltd.
+`;
+
+  const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `SKYWORTH_Survey_${v('sv_projName').replace(/[^a-zA-Z0-9\u4e00-\u9fa5]/g,'_') || 'unnamed'}_${new Date().toISOString().slice(0,10)}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(a.href);
+}
+
+function resetSurvey() {
+  if (!confirm('确定重置所有调研表内容？\nReset all survey fields?')) return;
+  document.querySelectorAll('#surveyPage input, #surveyPage textarea, #surveyPage select').forEach(el => {
+    if (el.type === 'checkbox' || el.type === 'radio') el.checked = false;
+    else el.value = '';
+  });
+}
 </script>
 </body>
 </html>
